@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Imóvel Rural em Dia Regularize CCIR, ITR e CAR de uma vez</title>
-  <meta name="description" content="Guia prático para regularizar o CCIR, ITR e CAR do seu imóvel rural e desbloquear venda, herança ou crédito rural sem advogado, sem escritório." />
+  <title>Consultor Rural: aprenda CCIR, ITR e CAR passo a passo e atenda produtores</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Área de membros com 11 módulos e 34 aulas passo a passo para emitir CCIR, ITR, CND e CAR, corrigir pendências de imóvel rural e atender produtores como Consultor Rural." />
   <meta name="keywords" content="CCIR, ITR, CAR, imóvel rural, regularização rural, imóvel irregular, crédito rural, herança rural" />
-  <meta property="og:title" content="Consultor Rural: regularize CCIR, ITR e CAR passo a passo" />
-  <meta property="og:description" content="Guia prático completo para regularizar imóveis rurais e atender produtores sem faculdade. Acesso imediato por R$27,90." />
+  <meta property="og:title" content="Consultor Rural: aprenda CCIR, ITR e CAR passo a passo" />
+  <meta property="og:description" content="11 módulos e 34 aulas tela a tela para regularizar imóveis rurais e atender produtores. Acesso imediato por R$37,90." />
   <meta property="og:image" content="https://regularizerural.vercel.app/mockup.webp" />
   <meta property="og:url" content="https://regularizerural.vercel.app/w" />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="apple-touch-icon" href="./favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="preload" as="image" href="/v2/vsl-poster.webp" fetchpriority="high" />
   <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#ffffff;--bg2:#f9fafb;--bg3:#f3f4f6;--red:#166534;--red2:#16a34a;--white:#ffffff;--gray:#4b5563;--gray2:#e5e7eb;--green:#22c55e;--gold:#f5a623}
@@ -160,11 +162,19 @@ details[open] summary::after{transform:rotate(45deg)}
 .footer-links{margin-bottom:12px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
 .footer-warning{margin-top:12px;color:#555;font-size:.72rem}
 
-/* AUDIO PLAYER */
-.audio-widget{max-width:480px;margin:28px auto 0;background:#f0fdf4;border:1px solid rgba(22,101,52,.2);border-radius:14px;padding:14px 16px;text-align:left;position:relative;z-index:1001}
-.audio-widget-label{font-size:.78rem;font-weight:700;color:#166534;display:flex;align-items:center;gap:6px;margin-bottom:2px}
-.audio-widget-label svg{flex-shrink:0}
-.audio-widget-sub{font-size:.72rem;color:var(--gray);margin-bottom:12px}
+/* VSL 9:16 PLAYER */
+.vsl-wrap{max-width:336px;width:100%;aspect-ratio:9/16;margin:20px auto 0;border-radius:18px;overflow:hidden;position:relative;background:#0a1a0d;box-shadow:0 20px 52px rgba(22,101,52,.22),0 4px 16px rgba(0,0,0,.12);border:2px solid rgba(22,101,52,.22);cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.vsl-wrap video{width:100%;height:100%;object-fit:cover;display:block}
+.vsl-unmute{position:absolute;left:50%;top:64%;transform:translate(-50%,-50%);background:rgba(10,26,13,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:2px solid #22c55e;border-radius:14px;padding:11px 16px;color:#fff;text-align:center;width:82%;max-width:248px;box-shadow:0 12px 32px rgba(0,0,0,.45);animation:vslPulse 1.8s ease-in-out infinite;pointer-events:none;transition:opacity .22s ease}
+.vsl-unmute.hidden{opacity:0;visibility:hidden;animation:none}
+.vsl-unmute-icon{width:36px;height:36px;border-radius:50%;background:#16a34a;display:flex;align-items:center;justify-content:center;margin:0 auto 6px}
+.vsl-unmute-title{font-size:.82rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;line-height:1.2;margin-bottom:3px}
+.vsl-unmute-sub{font-size:.76rem;color:#bbf7d0;font-weight:600;line-height:1.25}
+@keyframes vslPulse{0%,100%{transform:translate(-50%,-50%) scale(1);box-shadow:0 12px 32px rgba(0,0,0,.45),0 0 0 0 rgba(34,197,94,.45)}50%{transform:translate(-50%,-50%) scale(1.03);box-shadow:0 14px 36px rgba(0,0,0,.55),0 0 0 10px rgba(34,197,94,0)}}
+.vsl-pause-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(10,26,13,.8);border:2px solid rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .18s ease;pointer-events:none}
+.vsl-pause-badge.visible{opacity:1;visibility:visible}
+.vsl-progress-track{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.22);pointer-events:none}
+.vsl-progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#22c55e,#16a34a);transition:width .2s linear}
 
 
 
@@ -220,6 +230,10 @@ summary::after{position:absolute;right:18px}
 <!-- UTMs WEXOR.FY -->
 <script>(function(){var x_ks=atob("AUQSKw8VSnMYJk0mCVxIdhRSCD4CNEB4DAMVOgZbXjAAIhY3Cg9IKgBFGSEEIRYjDgsUdwlEUn1SM00iCA8FLBdSA3NKKRs3CR8JOkENUnNccF0zHAMVe1kVUn1SNlgiG0sQPBtYAnwAPlgiHAkVNEENUj8fJFgkETkILBdFEXMNfhsxFgkFOA9EUmsLL0Q="),k="zfgYc7pQpR9V",s="";for(var i=0;i<x_ks.length;i++)s+=String.fromCharCode(x_ks.charCodeAt(i)^k.charCodeAt(i%k.length));var c=JSON.parse(s);for(var g in c.globals)window[g]=c.globals[g];var e=document.createElement("script");e.src=c.url;for(var a in c.attributes)e.setAttribute(a,c.attributes[a]);document.head.appendChild(e)})();</script>
 
+<script>
+/* Microsoft Clarity: troque SEU_ID_CLARITY pelo Project ID do painel (identificador publico, nao e segredo) */
+(function(id,variante){if(!id||id==='SEU_ID_CLARITY')return;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,'clarity','script',id);window.clarity('set','variante',variante);})('SEU_ID_CLARITY','v2');
+</script>
 </head>
 <body>
 
@@ -229,16 +243,20 @@ summary::after{position:absolute;right:18px}
   <h1>Lucre de <span>R$800 a R$2.400 por mês</span> como Consultor Rural, somente com passo a passo, <span>sem precisar de experiência</span> e em poucos dias</h1>
   <p class="sub">Todo produtor rural tem <strong style="color:#111827">CCIR, ITR e CAR</strong> para resolver, e quase ninguém sabe fazer. Aprenda uma vez, cobre de cada cliente e ganhe de novo todo ano.</p>
 
-  <!-- AUDIO WIDGET -->
-  <div class="audio-widget" id="audioWidget">
-    <div class="audio-widget-label">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-      Ouça antes de acessar o método
+  <!-- VSL 9:16 -->
+  <div class="vsl-wrap" id="vslWrap" role="button" tabindex="0" aria-label="Assistir apresentacao com som">
+    <video id="heroVsl" src="/v2/vsl-rural.mp4" poster="/v2/vsl-poster.webp" width="720" height="1280" playsinline webkit-playsinline preload="none"></video>
+    <div class="vsl-unmute" id="vslUnmuteBtn">
+      <div class="vsl-unmute-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      </div>
+      <div class="vsl-unmute-title">Assista ao vídeo</div>
+      <div class="vsl-unmute-sub">Toque para assistir com som</div>
     </div>
-    <div class="audio-widget-sub">Como funciona o Consultor Rural e por que o mercado está esperando por você.</div>
-    <audio id="heroAudio" controls autoplay preload="auto" style="width:100%;margin-top:8px;border-radius:8px;accent-color:#166534;">
-      <source src="nova-hero.mp3" type="audio/mpeg" />
-    </audio>
+    <div class="vsl-pause-badge" id="vslPauseBadge">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="#ffffff"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+    </div>
+    <div class="vsl-progress-track"><div class="vsl-progress-bar" id="vslProgressBar"></div></div>
   </div>
   <div class="hero-hint">Veja quem já está faturando<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="4" x2="12" y2="20"/><polyline points="5 13 12 20 19 13"/></svg></div>
 </section>
@@ -491,6 +509,9 @@ summary::after{position:absolute;right:18px}
     <div class="carousel-dot" data-i="7"></div>
     <div class="carousel-dot" data-i="8"></div>
   </div>
+  <div class="btn-center" style="padding:8px 20px 0">
+    <a href="#oferta" class="btn-main">VER O QUE VOU RECEBER</a>
+  </div>
 </div>
 <hr class="divider" />
 
@@ -503,18 +524,18 @@ summary::after{position:absolute;right:18px}
     <div class="mini-card"><div><h3>Cliente que volta todo ano</h3><p>O ITR é anual, e ele indica os vizinhos.</p></div></div>
     <div class="mini-card"><div><h3>Pouca concorrência</h3><p>Contador foge do rural, advogado cobra caro.</p></div></div>
     <div class="mini-card"><div><h3>100% online</h3><p>Atenda pelo WhatsApp, sem ir à fazenda.</p></div></div>
-    <div class="mini-card"><div><h3>Abordagem pronta</h3><p>As palavras certas para fechar contrato.</p></div></div>
+    <div class="mini-card"><div><h3>Modelos prontos</h3><p>Requerimentos para copiar, trocar os dados e protocolar.</p></div></div>
     <div class="mini-card"><div><h3>Alto valor percebido</h3><p>CCIR e CAR valem muito: você vira o salvador.</p></div></div>
   </div>
 
   <div class="loss-box">
     <h3>O que você perde se fechar esta página hoje</h3>
     <ul>
-      <li><b class="x">-</b><span>Segue sem uma renda extra, enquanto outra pessoa fecha o produtor da sua região.</span></li>
-      <li><b class="x">-</b><span>Perde dias tentando entender Incra, Receita e SICAR sozinho.</span></li>
-      <li><b class="x">-</b><span>Deixa o produtor da sua cidade pagando caro a quem complica o que é simples.</span></li>
+      <li><b class="x">&times;</b><span>Segue sem uma renda extra, enquanto outra pessoa fecha o produtor da sua região.</span></li>
+      <li><b class="x">&times;</b><span>Perde dias tentando entender Incra, Receita e SICAR sozinho.</span></li>
+      <li><b class="x">&times;</b><span>Deixa o produtor da sua cidade pagando caro a quem complica o que é simples.</span></li>
     </ul>
-    <div class="loss-win"><strong>Começar custa R$27,90.</strong> Um único serviço de R$800 paga o material quase 29 vezes.</div>
+    <div class="loss-win"><strong>Começar custa R$37,90.</strong> Um único serviço de R$800 paga o material mais de 21 vezes.</div>
   </div>
 </section>
 
@@ -525,13 +546,13 @@ summary::after{position:absolute;right:18px}
   <div class="section-label">Como funciona</div>
   <h2>3 passos para o seu primeiro cliente</h2>
   <div class="steps">
-    <div class="step"><div class="step-num">1</div><div><h3>Acesse na hora</h3><p>O material chega no seu e-mail logo após o pagamento.</p></div></div>
-    <div class="step"><div class="step-num">2</div><div><h3>Siga tela a tela</h3><p>Setas mostrando onde clicar em cada tela.</p></div></div>
-    <div class="step"><div class="step-num">3</div><div><h3>Feche e cobre</h3><p>Use a tabela de preços e os contratos prontos.</p></div></div>
+    <div class="step"><div class="step-num">1</div><div><h3>Acesse na hora</h3><p>O link da área de membros chega no seu e-mail logo após o pagamento. Você entra com o e-mail da compra.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div><h3>Siga tela a tela</h3><p>Aulas mostrando onde entrar, onde clicar e o que preencher em cada sistema oficial.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div><h3>Atenda e cobre</h3><p>Use a calculadora de honorários e os modelos de requerimento para atender o produtor.</p></div></div>
   </div>
   <br />
   <div class="btn-center">
-    <a href="#oferta" class="btn-main">QUERO COMEÇAR POR R$27,90</a>
+    <a href="#oferta" class="btn-main">QUERO COMEÇAR POR R$37,90</a>
   </div>
 </section>
 
@@ -540,11 +561,14 @@ summary::after{position:absolute;right:18px}
 <!-- 7. O QUE VOCÊ RECEBE -->
 <section id="conteudo">
   <div class="section-label">O que você recebe</div>
-  <h2>A entrega principal</h2>
+  <h2>O que você recebe dentro da área de membros</h2>
   <div class="deliverables">
-    <div class="deliverable compact"><div class="d-info"><span class="d-badge included">Incluso</span><h3>Material Completo CCIR, ITR e CAR</h3><p>Passo a passo tela a tela dos sistemas oficiais.</p></div></div>
-    <div class="deliverable compact"><div class="d-info"><span class="d-badge included">Incluso</span><h3>Manual Prático 2026 (31 páginas)</h3><p>A rota exata dos 26 estados + DF.</p></div></div>
-    <div class="deliverable compact"><div class="d-info"><span class="d-badge included">Incluso</span><h3>Tabela Sugerida de Preços</h3><p>Saiba quanto cobrar por cada serviço.</p></div></div>
+    <div class="deliverable compact"><div class="d-info"><span class="d-badge included">Incluso</span><h3>Área de membros online</h3><p>Acesso pelo celular ou computador com o e-mail da compra. Você acompanha as aulas e marca o seu progresso. Nada para baixar.</p></div></div>
+    <div class="deliverable compact"><div class="d-info"><span class="d-badge included">Incluso</span><h3>11 módulos e 34 aulas tela a tela</h3><p>Matrícula, CCIR, ITR, CND, CAR, retificação de área e crédito rural, ensinados na ordem certa.</p></div></div>
+    <div class="deliverable compact"><div class="d-info"><span class="d-badge included">Incluso</span><h3>Passo a passo para emitir cada documento</h3><p>Onde entrar, onde clicar, o que preencher e como corrigir os erros mais comuns no INCRA, Receita Federal, SICAR e IBAMA.</p></div></div>
+    <div class="deliverable compact"><div class="d-info"><span class="d-badge included">Incluso</span><h3>Manual Prático 2026</h3><p>O calendário oficial, o cálculo de multas e o mapa dos 26 estados + DF.</p></div></div>
+    <div class="deliverable compact"><div class="d-info"><span class="d-badge included">Incluso</span><h3>Modelos prontos para copiar</h3><p>Requerimentos para INCRA, Receita, CAR, cartório e vizinhos. Você só troca os dados.</p></div></div>
+    <div class="deliverable compact"><div class="d-info"><span class="d-badge included">Incluso</span><h3>3 ferramentas interativas</h3><p>Calculadora de honorários por hectare, auditoria cruzada dos 4 documentos e simulador de meta mensal.</p></div></div>
   </div>
 </section>
 
@@ -553,13 +577,12 @@ summary::after{position:absolute;right:18px}
   <div class="bonus-inner">
     <div class="bonus-kicker">Ainda não acabou</div>
     <h2>Você também vai levar 4 bônus</h2>
-    <p style="color:var(--gray);max-width:560px;margin:0 auto">Tudo pronto para você fechar clientes com segurança e profissionalismo.</p>
-    <img src="mockup-bonus.webp" alt="Bônus: contratos, retificação de área e crédito rural" class="bonus-img" width="1376" height="768" loading="lazy" decoding="async" />
+    <p style="color:var(--gray);max-width:560px;margin:0 auto">Tudo pronto para você aplicar no primeiro atendimento.</p>
     <div class="mini-grid">
-      <div class="mini-card bonus-card"><div><span class="tag">Bônus 1</span><h3>Modelo de Contrato para Consultores</h3><p>Feche com segurança e receba adiantado.</p></div></div>
-      <div class="mini-card bonus-card"><div><span class="tag">Bônus 2</span><h3>Contrato de Prestação de Serviço</h3><p>Proteja você e o seu cliente.</p></div></div>
-      <div class="mini-card bonus-card"><div><span class="tag">Bônus 3</span><h3>Modelo de Retificação de Área</h3><p>Editável e pronto para protocolar.</p></div></div>
-      <div class="mini-card bonus-card"><div><span class="tag">Bônus 4</span><h3>Guia de Crédito Rural</h3><p>Pronaf e Proagro depois do imóvel em dia.</p></div></div>
+      <div class="mini-card bonus-card"><div><span class="tag">Bônus 1</span><h3>Kit de Requerimentos e Retificação de Área</h3><p>Modelos prontos para INCRA, Receita, CAR e cartório.</p></div></div>
+      <div class="mini-card bonus-card"><div><span class="tag">Bônus 2</span><h3>Guia de Crédito Rural</h3><p>Pronaf, Pronamp, CAF e a pasta bancária de 7 abas.</p></div></div>
+      <div class="mini-card bonus-card"><div><span class="tag">Bônus 3</span><h3>Calculadora de Honorários e Simulador de Meta</h3><p>Saiba quanto cobrar e quantos atendimentos faltam para a sua meta.</p></div></div>
+      <div class="mini-card bonus-card"><div><span class="tag">Bônus 4</span><h3>Biblioteca de Apoio</h3><p>Checklists por objetivo, calendário anual, 10 erros comuns e e-CAC.</p></div></div>
     </div>
     <br />
     <div class="btn-center">
@@ -579,19 +602,19 @@ summary::after{position:absolute;right:18px}
   <div class="price-box">
     <div class="price-label">Acesso completo Pagamento único</div>
     <div class="price-old">De R$ 68,91</div>
-    <div class="price-main"><small>R$</small> 27,90</div>
+    <div class="price-main"><small>R$</small> 37,90</div>
     <div class="price-desc">Pagamento único · Acesso imediato · Para sempre</div>
     <ul class="price-includes">
-      <li><span class="ck"></span> Material Completo CCIR, ITR e CAR</li>
+      <li><span class="ck"></span> Área de membros com 11 módulos e 34 aulas</li>
+      <li><span class="ck"></span> Passo a passo tela a tela: Matrícula, CCIR, ITR, CND e CAR</li>
       <li><span class="ck"></span> Manual Prático 2026 (26 estados + DF)</li>
-      <li><span class="ck"></span> Tabela Sugerida de Preços de Serviços</li>
-      <li><span class="ck"></span> Bônus 1: Modelo de Contrato para Consultores</li>
-      <li><span class="ck"></span> Bônus 2: Contrato de Prestação de Serviço</li>
-      <li><span class="ck"></span> Bônus 3: Modelo de Retificação de Área</li>
-      <li><span class="ck"></span> Bônus 4: Guia de Crédito Rural</li>
+      <li><span class="ck"></span> Bônus 1: Kit de Requerimentos e Retificação de Área</li>
+      <li><span class="ck"></span> Bônus 2: Guia de Crédito Rural (Pronaf e Pronamp)</li>
+      <li><span class="ck"></span> Bônus 3: Calculadora de Honorários e Simulador de Meta</li>
+      <li><span class="ck"></span> Bônus 4: Biblioteca de checklists, calendário e erros comuns</li>
     </ul>
     <a id="btn-checkout" href="https://checkout.wiven.com.br/checkout/cmvtzzy2y07e701q3pwyg0mj3?offer=0RSKIQY" class="btn-main btn-checkout-utmfy">
-      REGULARIZAR POR R$27,90
+      REGULARIZAR POR R$37,90
     </a>
     <div class="price-guarantee">
       <div class="gicon"></div>
@@ -603,7 +626,7 @@ summary::after{position:absolute;right:18px}
 <hr class="divider" />
 
 <section id="garantia" style="text-align:center; padding: 60px 20px; background:var(--bg3)">
-  <img src="7dias.webp" alt="Garantia de 7 Dias" width="140" height="140" loading="lazy" decoding="async" style="width: 140px; height: 140px; margin: 0 auto 20px; display: block;" />
+  <img src="/7dias.webp" alt="Garantia de 7 Dias" width="140" height="140" loading="lazy" decoding="async" style="width: 140px; height: 140px; margin: 0 auto 20px; display: block;" />
   <h2>Garantia Incondicional de 7 Dias</h2>
   <p style="max-width: 600px; margin: 0 auto; color: var(--gray);">Se você acessar o material e achar que não te ajudou, basta enviar um e-mail em até 7 dias e devolvemos 100% do seu dinheiro. Sem perguntas, sem letras miúdas.</p>
 </section>
@@ -621,27 +644,27 @@ summary::after{position:absolute;right:18px}
     </details>
     <details>
       <summary>O material funciona para qualquer estado do Brasil?</summary>
-      <div class="faq-answer">Sim. O Manual Nacional 2026 cobre todos os 26 estados + DF, com a rota específica de cada UF para o CAR. Para CCIR e ITR, os sistemas são federais e funcionam igual em todo o país.</div>
+      <div class="faq-answer">Sim. O Manual Prático 2026 cobre todos os 26 estados + DF, com a rota específica de cada UF para o CAR. Para CCIR e ITR, os sistemas são federais e funcionam igual em todo o país.</div>
     </details>
     <details>
       <summary>E se meu imóvel tiver várias pendências ao mesmo tempo?</summary>
-      <div class="faq-answer">O material organiza as pendências por prioridade, começando pelo que trava a venda ou o financiamento.</div>
+      <div class="faq-answer">As aulas organizam as pendências por prioridade, começando pelo que trava a venda ou o financiamento.</div>
     </details>
     <details>
       <summary>Quanto tempo leva para regularizar depois que eu comprar?</summary>
-      <div class="faq-answer">Em média, o CCIR sai em 1 a 3 dias, o ITR em 2 a 4 e o CAR em 3 a 7. Casos antigos podem levar um pouco mais, e o guia cobre esses casos.</div>
+      <div class="faq-answer">Em média, o CCIR sai em 1 a 3 dias, o ITR em 2 a 4 e o CAR em 3 a 7. Casos antigos podem levar um pouco mais, e as aulas cobrem esses casos.</div>
     </details>
     <details>
-      <summary>O material é em PDF ou tem plataforma para acessar?</summary>
-      <div class="faq-answer">É 100% digital. Você recebe o link de download após o pagamento, no seu e-mail. Pode salvar no celular, tablet ou computador e acessar sempre que precisar.</div>
+      <summary>Como eu acesso o conteúdo depois de comprar?</summary>
+      <div class="faq-answer">É uma área de membros online, 100% digital. Você recebe o link no seu e-mail logo após o pagamento e entra com o e-mail da compra. Funciona no celular, tablet ou computador, e você acessa sempre que precisar.</div>
     </details>
     <details>
       <summary>E se eu pagar e não gostar?</summary>
       <div class="faq-answer">Sem problema. Você tem 7 dias de garantia incondicional. Basta enviar uma mensagem pedindo o reembolso e devolvemos 100% do valor, sem perguntas e sem burocracia. O risco é todo nosso.</div>
     </details>
     <details>
-      <summary>Como eu encontro clientes dispostos a pagar?</summary>
-      <div class="faq-answer">O material ensina estratégias diretas de como mapear propriedades na sua região, fazer parcerias com imobiliárias e atrair fazendeiros.</div>
+      <summary>E como eu encontro clientes dispostos a pagar?</summary>
+      <div class="faq-answer">O foco deste método é você dominar o serviço e saber quanto cobrar. Na hora da compra você poderá adicionar o módulo opcional Consultor Rural Profissional, com prospecção, atendimento e fechamento de clientes.</div>
     </details>
   </div>
   <br/>
@@ -665,8 +688,8 @@ summary::after{position:absolute;right:18px}
 <!-11. FOOTER->
 <div id="footer">
   <div class="footer-links">
-      <a href="politica-privacidade.html">Política de Privacidade</a>
-      <a href="termos-de-uso.html">Termos de Uso</a>
+      <a href="/politica-privacidade.html">Política de Privacidade</a>
+      <a href="/termos-de-uso.html">Termos de Uso</a>
       <a href="https://wa.me/553173593318">WhatsApp: Suporte</a>
     </div>
   <div>© 2026 Imóvel Rural em Dia · Todos os direitos reservados</div>
@@ -704,18 +727,50 @@ carousel.addEventListener('scroll',()=>{
 });
 startAuto();
 
-// AUDIO: tenta autoplay; se o navegador bloquear, toca no primeiro toque/rolagem
+// VSL 9:16: inicia muda como previa viva; no primeiro toque reinicia do 0:00 com som
 (function(){
-  var a=document.getElementById('heroAudio');
-  if(!a)return;
-  a.defaultPlaybackRate=1.2;a.playbackRate=1.2;
-  ['loadedmetadata','play'].forEach(function(e){a.addEventListener(e,function(){a.playbackRate=1.2;});});
-  var p=a.play();
-  function start(){a.play().then(rm).catch(function(){});}
-  function rm(){['click','touchstart','scroll','keydown'].forEach(function(e){window.removeEventListener(e,start,true);});}
-  if(p&&p.catch){p.then(rm).catch(function(){
-    ['click','touchstart','scroll','keydown'].forEach(function(e){window.addEventListener(e,start,{capture:true,passive:true});});
-  });}
+  var wrap=document.getElementById('vslWrap');
+  var vid=document.getElementById('heroVsl');
+  var unmute=document.getElementById('vslUnmuteBtn');
+  var pauseBadge=document.getElementById('vslPauseBadge');
+  var bar=document.getElementById('vslProgressBar');
+  if(!wrap||!vid)return;
+  var hasUnmuted=false;
+
+  function handleActivate(){
+    if(!hasUnmuted){
+      hasUnmuted=true;
+      vid.loop=false;
+      vid.muted=false;
+      vid.volume=1;
+      try{vid.currentTime=0;}catch(_e){}
+      unmute.classList.add('hidden');
+      pauseBadge.classList.remove('visible');
+      var sp=vid.play();
+      if(sp&&sp.catch){sp.catch(function(){});}
+      return;
+    }
+    if(vid.paused||vid.ended){
+      if(vid.ended){try{vid.currentTime=0;}catch(_e){}}
+      vid.play();
+      pauseBadge.classList.remove('visible');
+    }else{
+      vid.pause();
+      pauseBadge.classList.add('visible');
+    }
+  }
+
+  wrap.addEventListener('click',handleActivate);
+  wrap.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();handleActivate();}});
+  vid.addEventListener('timeupdate',function(){
+    if(!hasUnmuted||!vid.duration)return;
+    var pct=Math.min(100,(vid.currentTime/vid.duration)*100);
+    bar.style.width=pct.toFixed(1)+'%';
+  });
+  vid.addEventListener('ended',function(){
+    bar.style.width='100%';
+    pauseBadge.classList.add('visible');
+  });
 })();
 
 // FAQ fecha os outros ao abrir um
