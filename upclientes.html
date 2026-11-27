@@ -252,9 +252,13 @@
       <div class="it"><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px"><polyline points="20 6 9 17 4 12"/></svg></span><span>Plano prático para começar sua prospecção</span></div>
     </div>
 
-    <a href="https://checkout.wiven.com.br/checkout/cmwz9eu9q029g01pqp0yhwe1v?offer=37Z31TX" class="btn" id="btn-cta">QUERO TER ACESSO AO KIT AGORA</a>
+    <iframe 
+      id="product-funnel-cmwzeo3ba005i01ogkap54wek"
+      src="https://checkout.wiven.com.br/ext/funnel/cmwzeo3ba005i01ogkap54wek" 
+      width="100%" height="100%" style="min-height:160px"
+      frameborder="0" allowtransparency="true" allow="payment *">
+    </iframe>
     <div class="garantia">Garantia de 7 dias. Se você entender que o material não é para você, basta solicitar a devolução dentro do prazo.</div>
-    <button class="btn-skip" id="btn-skip">Não, prefiro tentar encontrar clientes sozinho.</button>
   </div>
 </section>
 
@@ -264,7 +268,7 @@
     <div class="popup-icon"></div>
     <h2>Tem certeza que vai <span>sair?</span></h2>
     <p>Fechar essa página sem o kit é como ter o serviço e não ter cliente. <strong>O passo a passo para fechar os primeiros pagamentos está aqui.</strong> Se você sair agora, pode não ver mais essa oportunidade.</p>
-    <a href="https://checkout.wiven.com.br/checkout/cmwz9eu9q029g01pqp0yhwe1v?offer=37Z31TX" class="popup-btn">SIM, QUERO O PASSO A PASSO</a>
+    <a href="#oferta" class="popup-btn" id="popup-go">SIM, QUERO O PASSO A PASSO</a>
     <button class="popup-close" id="popup-close">Não, já sei fechar clientes sem ajuda</button>
   </div>
 </div>
@@ -281,8 +285,7 @@
 
   document.addEventListener('mouseleave',e=>{if(e.clientY<=5)show()});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')show()});
-  document.getElementById('btn-skip').addEventListener('click',show);
-  document.getElementById('btn-cta').addEventListener('click',()=>{enabled=false});
+  document.getElementById('popup-go').addEventListener('click',()=>{document.getElementById('overlay').classList.remove('show');document.body.style.overflow='';enabled=false});
 
   document.getElementById('popup-close').addEventListener('click',()=>{
     document.getElementById('overlay').classList.remove('show');
@@ -297,8 +300,9 @@
 </script>
 <!-- STICKY CTA -->
 <div id="sticky-cta">
-  <a href="https://checkout.wiven.com.br/checkout/cmwz9eu9q029g01pqp0yhwe1v?offer=37Z31TX" id="sticky-btn">QUERO TER ACESSO AO KIT AGORA</a>
+  <a href="#oferta" id="sticky-btn">QUERO TER ACESSO AO KIT AGORA</a>
 </div>
 
+<script src="https://app.wiven.com.br/scripts/product-funnel.js"></script>
 </body>
 </html>
