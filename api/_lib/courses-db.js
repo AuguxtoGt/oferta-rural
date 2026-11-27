@@ -26,7 +26,7 @@
       "subtitle": "Prospeccao ativa, diagnostico comercial, precificacao e fechamento.",
       "accessKey": "acesso_ob1_profissional",
       "badge": "Order Bump 01",
-      "checkoutUrl": "https://pay.novarkbr.com/t61jpbxl"
+      "checkoutUrl": "https://checkout.wiven.com.br/checkout/cmww3yusi0xct01olzsrncaae?offer=TYNOT38"
     },
     {
       "id": "trilha-ob2",
@@ -34,7 +34,7 @@
       "subtitle": "Fichas de atendimento, propostas, recibos, procuracoes e contratos.",
       "accessKey": "acesso_ob2_modelos",
       "badge": "Order Bump 02",
-      "checkoutUrl": "https://pay.novarkbr.com/ty2kxpf2"
+      "checkoutUrl": "https://checkout.wiven.com.br/checkout/cmww4560h0xwy01olv43ejr2g?offer=C1A1LFU"
     },
     {
       "id": "trilha-ob3",
@@ -42,7 +42,7 @@
       "subtitle": "Catalogo tecnico dos 20 servicos mais rentaveis do agro.",
       "accessKey": "acesso_ob3_20servicos",
       "badge": "Order Bump 03",
-      "checkoutUrl": "https://pay.novarkbr.com/483r78iu"
+      "checkoutUrl": "https://checkout.wiven.com.br/checkout/cmww43did0u5d01q35ovitpxe?offer=9N3C3WF"
     },
     {
       "id": "trilha-upsell",
@@ -50,7 +50,7 @@
       "subtitle": "Posicionamento profissional, pacotes premium e parcerias recorrentes.",
       "accessKey": "acesso_upsell_negocio",
       "badge": "Acelerador VIP",
-      "checkoutUrl": "https://pay.novarkbr.com/p0ptqz86"
+      "checkoutUrl": "https://checkout.wiven.com.br/checkout/cmwz9eu9q029g01pqp0yhwe1v?offer=37Z31TX"
     }
   ],
   "modules": [

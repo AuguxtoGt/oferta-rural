@@ -1065,21 +1065,15 @@ function getCheckoutUrls(userEmail) {
   const baseEntenda =
     process.env.CHECKOUT_ENTENDA_URL || 'https://pay.novarkbr.com/agwfds26';
   const baseOb1 =
-    process.env.CHECKOUT_OB1_URL_CONSULTOR_RURAL ||
-    process.env.CHECKOUT_OB1_URL ||
-    'https://pay.novarkbr.com/t61jpbxl';
+    'https://checkout.wiven.com.br/checkout/cmww3yusi0xct01olzsrncaae?offer=TYNOT38';
   const baseOb2 =
-    process.env.CHECKOUT_OB2_URL_MODELOS_PRONTOS ||
-    process.env.CHECKOUT_OB2_URL ||
-    'https://pay.novarkbr.com/ty2kxpf2';
+    'https://checkout.wiven.com.br/checkout/cmww4560h0xwy01olv43ejr2g?offer=C1A1LFU';
   const baseOb3 =
-    process.env.CHECKOUT_OB3_URL_GUIA_SERVICOS ||
-    process.env.CHECKOUT_OB3_URL ||
-    'https://pay.novarkbr.com/483r78iu';
+    'https://checkout.wiven.com.br/checkout/cmww43did0u5d01q35ovitpxe?offer=9N3C3WF';
   const baseCombo3Obs =
-    process.env.CHECKOUT_COMBO_3OBS_URL || 'https://pay.novarkbr.com/fotl08p9';
+    'https://checkout.wiven.com.br/checkout/cmww489020y8t01ol2djabie4?offer=IMRV2KL';
   const baseUpsell =
-    process.env.CHECKOUT_UPSELL_URL || 'https://pay.novarkbr.com/p0ptqz86';
+    'https://checkout.wiven.com.br/checkout/cmwz9eu9q029g01pqp0yhwe1v?offer=37Z31TX';
   const baseIa =
     process.env.CHECKOUT_IA_URL || baseUpsell;
 

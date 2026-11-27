@@ -58,7 +58,7 @@
       title: 'Modelos Jurídicos e Contratos da Terra',
       subtitle: 'Fichas de organização documental da propriedade, recibos, procurações e contratos rurais prontos.',
       accessKey: 'acesso_ob2_modelos',
-      checkoutUrl: 'https://pay.novarkbr.com/ty2kxpf2'
+      checkoutUrl: 'https://checkout.wiven.com.br/checkout/cmww4560h0xwy01olv43ejr2g?offer=C1A1LFU'
     },
     ...(ENABLE_AI_CONSULTANT
       ? [
@@ -68,7 +68,7 @@
             title: 'Tira-Dúvidas Rural IA 24h',
             subtitle: 'Assistente inteligente para responder dúvidas específicas sobre a documentação do seu imóvel rural.',
             accessKey: 'acesso_ia_consultor',
-            checkoutUrl: 'https://pay.novarkbr.com/p0ptqz86'
+            checkoutUrl: 'https://checkout.wiven.com.br/checkout/cmwz9eu9q029g01pqp0yhwe1v?offer=37Z31TX'
           }
         ]
       : [])
@@ -115,7 +115,7 @@
       title: 'Consultor Rural Profissional',
       subtitle: 'Prospecção de clientes, diagnóstico comercial, precificação e pacotes.',
       accessKey: 'acesso_ob1_profissional',
-      checkoutUrl: 'https://pay.novarkbr.com/t61jpbxl'
+      checkoutUrl: 'https://checkout.wiven.com.br/checkout/cmww3yusi0xct01olzsrncaae?offer=TYNOT38'
     },
     {
       id: 'trilha-ob2',
@@ -123,7 +123,7 @@
       title: 'Modelos e Contratos Prontos',
       subtitle: 'Fichas de atendimento, auditoria cruzada, propostas, procurações e contratos.',
       accessKey: 'acesso_ob2_modelos',
-      checkoutUrl: 'https://pay.novarkbr.com/ty2kxpf2'
+      checkoutUrl: 'https://checkout.wiven.com.br/checkout/cmww4560h0xwy01olv43ejr2g?offer=C1A1LFU'
     },
     {
       id: 'trilha-ob3',
@@ -131,7 +131,7 @@
       title: 'Guia de 20 Serviços Rurais Lucrativos',
       subtitle: 'Catálogo técnico dos 20 serviços mais demandados com execução e preços.',
       accessKey: 'acesso_ob3_20servicos',
-      checkoutUrl: 'https://pay.novarkbr.com/483r78iu'
+      checkoutUrl: 'https://checkout.wiven.com.br/checkout/cmww43did0u5d01q35ovitpxe?offer=9N3C3WF'
     },
     {
       id: 'trilha-upsell',
@@ -141,7 +141,7 @@
         ? 'Posicionamento profissional, parcerias recorrentes e assistente inteligente.'
         : 'Posicionamento profissional, pacotes premium e parcerias recorrentes.',
       accessKey: 'acesso_upsell_negocio',
-      checkoutUrl: 'https://pay.novarkbr.com/p0ptqz86'
+      checkoutUrl: 'https://checkout.wiven.com.br/checkout/cmwz9eu9q029g01pqp0yhwe1v?offer=37Z31TX'
     }
   ];
 
@@ -703,15 +703,15 @@
           m.checkoutUrl ||
           (state.checkoutUrls && state.checkoutUrls[accessKey]) ||
           (numInt === 24
-            ? (state.checkoutUrls && state.checkoutUrls.ia) || 'https://pay.novarkbr.com/p0ptqz86'
+            ? (state.checkoutUrls && state.checkoutUrls.ia) || 'https://checkout.wiven.com.br/checkout/cmwz9eu9q029g01pqp0yhwe1v?offer=37Z31TX'
             : numInt >= 21
-              ? 'https://pay.novarkbr.com/p0ptqz86'
+              ? 'https://checkout.wiven.com.br/checkout/cmwz9eu9q029g01pqp0yhwe1v?offer=37Z31TX'
               : numInt >= 18
-                ? 'https://pay.novarkbr.com/483r78iu'
+                ? 'https://checkout.wiven.com.br/checkout/cmww43did0u5d01q35ovitpxe?offer=9N3C3WF'
                 : numInt >= 15
-                  ? 'https://pay.novarkbr.com/ty2kxpf2'
+                  ? 'https://checkout.wiven.com.br/checkout/cmww4560h0xwy01olv43ejr2g?offer=C1A1LFU'
                   : numInt >= 12
-                    ? 'https://pay.novarkbr.com/t61jpbxl'
+                    ? 'https://checkout.wiven.com.br/checkout/cmww3yusi0xct01olzsrncaae?offer=TYNOT38'
                     : 'https://pay.novarkbr.com/jxiib47t'),
         lessonCount: lessons.length || m.lessonCount || 1,
         lessons
@@ -4128,7 +4128,7 @@
       const isOrderBumpModule = mod.numInt >= 12 && mod.numInt <= 20;
       const comboBaseUrl =
         (state.checkoutUrls && (state.checkoutUrls.combo3obs || state.checkoutUrls.acesso_combo_3obs)) ||
-        'https://pay.novarkbr.com/fotl08p9';
+        'https://checkout.wiven.com.br/checkout/cmww489020y8t01ol2djabie4?offer=IMRV2KL';
       comboLink.href = buildCheckoutLinkWithEmail(comboBaseUrl);
       comboLink.classList.toggle('hidden', !isOrderBumpModule);
     }
@@ -4211,7 +4211,7 @@
     if (checkoutLink) {
       const iaUrl =
         (state.checkoutUrls && (state.checkoutUrls.ia || state.checkoutUrls.acesso_ia_consultor)) ||
-        'https://pay.novarkbr.com/p0ptqz86';
+        'https://checkout.wiven.com.br/checkout/cmwz9eu9q029g01pqp0yhwe1v?offer=37Z31TX';
       checkoutLink.href = buildCheckoutLinkWithEmail(iaUrl);
     }
   }
