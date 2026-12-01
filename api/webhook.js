@@ -318,6 +318,13 @@ function extractProductGrants(body = {}) {
   pushVal(body.offer_id);
   pushVal(body.product_name);
   pushVal(body.offer_name);
+  // Wiven: itens do pedido vem em orderItems[].product.name (somente nomes, ids cuid geram falso positivo)
+  [body.orderItems, data.orderItems].forEach((items) => {
+    if (Array.isArray(items)) {
+      items.forEach((it) => it && it.product && pushVal(it.product.name));
+    }
+  });
+  pushVal(body.offerCode);
   pushVal(data.product);
   pushVal(data.products);
   pushVal(data.items);
