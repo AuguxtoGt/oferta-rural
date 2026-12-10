@@ -245,13 +245,13 @@ summary::after{position:absolute;right:18px}
 
   <!-- VSL 9:16 -->
   <div class="vsl-wrap" id="vslWrap" role="button" tabindex="0" aria-label="Assistir apresentacao com som">
-    <video id="heroVsl" src="/v2/vsl-rural.mp4" poster="/v2/vsl-poster.webp" width="720" height="1280" autoplay muted loop playsinline webkit-playsinline preload="metadata"></video>
+    <video id="heroVsl" src="/v2/vsl-rural.mp4" poster="/v2/vsl-poster.webp" width="720" height="1280" playsinline webkit-playsinline preload="none"></video>
     <div class="vsl-unmute" id="vslUnmuteBtn">
       <div class="vsl-unmute-icon">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
       </div>
-      <div class="vsl-unmute-title">Seu vídeo já começou</div>
-      <div class="vsl-unmute-sub">Toque para ouvir com som</div>
+      <div class="vsl-unmute-title">Assista ao vídeo</div>
+      <div class="vsl-unmute-sub">Toque para assistir com som</div>
     </div>
     <div class="vsl-pause-badge" id="vslPauseBadge">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="#ffffff"><polygon points="6 4 20 12 6 20 6 4"/></svg>
@@ -673,18 +673,6 @@ summary::after{position:absolute;right:18px}
   </div>
 </section>
 
-<hr class="divider" />
-
-<section id="autor" style="text-align:center; padding: 60px 20px; background:var(--bg2)">
-  <div class="inner" style="max-width: 700px; margin: 0 auto;">
-    <div class="autor-name" style="font-size:1.4rem;font-weight:800;margin-bottom:6px">Guilherme O.</div>
-    <div class="autor-title" style="font-size:.85rem;color:var(--red2);text-transform:uppercase;letter-spacing:1px;margin-bottom:20px">Consultor Rural Especialista</div>
-    <p class="autor-bio" style="font-size:.95rem;color:var(--gray);line-height:1.8;max-width:580px;margin:0 auto 24px">
-      Guilherme ganha a vida há anos resolvendo as maiores dores de cabeça burocráticas para fazendeiros de todo o país. Depois de anos navegando pelo Incra, Receita Federal e portais estaduais do SICAR, sistematizou tudo em um método visual e direto para que qualquer proprietário consiga resolver sem precisar de intermediários caros.
-    </p>
-  </div>
-</section>
-
 <!-11. FOOTER->
 <div id="footer">
   <div class="footer-links">
@@ -736,8 +724,6 @@ startAuto();
   var bar=document.getElementById('vslProgressBar');
   if(!wrap||!vid)return;
   var hasUnmuted=false;
-  var p=vid.play();
-  if(p&&p.catch){p.catch(function(){});}
 
   function handleActivate(){
     if(!hasUnmuted){

@@ -1,7 +1,7 @@
 # Projeto Entendimento: Oferta 13 (Imóvel Rural em Dia)
 
 > Documento central de referência para entender o produto, o funil, a Área de Membros, a blindagem jurídica e a arquitetura técnica do projeto.
-> Atualizado em: 2026-11-16
+> Atualizado em: 2026-12-10
 
 ---
 
@@ -58,7 +58,8 @@ Ecossistema de venda direta e entrega educacional de **regularização documenta
 |---|---|---|---|---|---|---|
 | `/` | `index.html` | Principal Nova (Consultor) | `nova-hero.mp3` (1.2x) | **R$ 27,90** | Novark `jxiib47t` | Wexor.fy (`pix-1794022936290` + `utms.js` v3.1) |
 | `/v2` | `v2/index.html` | Variante Área de Membros + VSL 9:16 | `v2/vsl-rural.mp4` (9,7 MB) | **R$ 37,90** | Novark `kg1a7jgt` | Wexor.fy (`pix-1794022936290` + `utms.js` v3.1 + Clarity) |
-| `/w` | `w.html` | Cópia da Principal Nova (teste Wiven) | `nova-hero.mp3` | **R$ 27,90** | Wiven `0RSKIQY` | Wexor.fy (`pix-1794022936290` + `utms.js` v3.1) |
+| `/w` | `w.html` | Cópia da Principal Nova (teste Wiven) | `v2/vsl-rural.mp4` | **R$ 37,90** | Wiven `0RSKIQY` | Wexor.fy (`pix-1794022936290` + `utms.js` v3.1) |
+| `/w2` | `w2/index.html` | Variante Teste Plataforma por Dentro (Hero 3 Prints + 2ª Dobra Vídeo 16:9 + 3ª Dobra Depoimentos) | `w2/img/hero-*.webp` + `w2/tour-plataforma.mp4` | **R$ 37,90** | Wiven `0RSKIQY` | Wexor.fy (`pix-1794022936290` + `utms.js` v3.1) |
 | `/an` | `an.html` | Layout Antigo (Dave) | `vdave.mp3` | **R$ 27,90** | Novark `jxiib47t` | Wexor.fy (`pix-1794022936290` + `utms.js` v3.1) |
 | `/consultor` | `consultor.html` | Layout Antigo (Dave) | `vdave.mp3` | **R$ 37,90** | Novark `kg1a7jgt` | Wexor.fy (`pix-1794022936290` + `utms.js` v3.1) |
 | `/2` | `2.html` | Layout Antigo (Dave) | `vdave.mp3` | **R$ 37,90** | Novark `kg1a7jgt` | Wexor.fy (`pix-1794022936290` + `utms.js` v3.1) |
@@ -180,6 +181,7 @@ Todas as **10 páginas ativas de vendas e upsell** (`index.html`, `v2/index.html
 
 | Data | Mudança |
 |---|---|
+| 10/12/2026 | **Nova Página de Teste `/w2` (`w2/index.html`, Wiven `0RSKIQY` R$ 37,90):** Duplicação da `/w` com nova 1ª dobra exibindo mockup interativo de 3 prints reais censurados da plataforma (Aba Principal, Ferramentas/6 Planilhas e Certificado de Conclusão com blur de privacidade), 2ª dobra com vídeo tour horizontal 16:9 editado (`w2/tour-plataforma.mp4`, ~33s, pronto para receber narração) e 3ª dobra com o carrossel de depoimentos. Mantidos os 5 Pixels Meta + CAPI Wexor.fy (`pix-1794022936290`), `utms.js` v3.1, tipografia `Plus Jakarta Sans`, OpenGraph exclusivo e Garantia de 7 dias com selo oficial. |
 | 16/11/2026 | **Certificado de Conclusão Blindado + Novos Brasões Vetoriais (`/membros`, `/proprietario` e `/termos-de-uso`, publicado em produção em `https://regularizerural.vercel.app`):** Construído e publicado sistema completo de emissão de Certificado de Conclusão exclusivo para o portal Consultor (`/membros`, oculto em `/proprietario`), amparado no art. 42 da Lei Federal nº 9.394/1996 (LDB) e Decreto nº 5.154/2004. Inclui dupla trava em produção (`100%` das `34` aulas da Trilha Principal + `7 dias` pós-compra), carga horária progressiva (`24h` a `48h`), nome editável (4 a 90 caracteres) + CPF opcional mascarado por LGPD (`***.XXX.XXX-**` em memória via `update_certificate_profile`, com bloqueio de tags `__` em `toggle_lesson`), SVGs A4 Paisagem (`1123x794`) Frente e Verso refinados com **brasão institucional superior em escudo rural simétrico** (aplicado também na navbar e tela de login) e **medalhão central dourado champagne de 28 ondas com ramos de louro simétricos, anéis *guilloché*, escudo esmeralda e faixa 3D**, código determinístico `IRD-2026-XXXXXXXX`, enquadramento jurídico contra riscos `CREA/CFT/OAB/CRC` e `MEC/INCRA/RFB/SICAR`, exportação em PDF A4 de 2 páginas e PNG `2400x1697`, simulação reversível em 1 clique em `localhost`/Admin (`demo_toggle_certificate_ready`) e nova **Cláusula 9** em `termos-de-uso.html` (sincronizada também em `consultorrural.vercel.app`). |
 | 14/11/2026 | **Upgrade Total v7 da Área de Membros (`/membros` e `/proprietario`, publicado em `https://regularizerural.vercel.app`, commit `1ac23d2`):** (1) Nova faixa executiva de indicadores na Home (`#home-kpi-strip`); (2) Central Operacional expandida para **6 Planilhas Interativas** em `/membros` (`Honorários`, `Auditoria 4 Órgãos`, `Meta 12 Meses`, `Conversor de Área/MF`, `Simulador ITR Lei 9.393/96` e `Carteira CRM 50/50`) e **4 Ferramentas** em `/proprietario`, todas com gráficos SVG dinâmicos, memória de cálculo e download `.CSV`; (3) Substituição dos 69 SVGs genéricos por **70 infográficos SVG exclusivos**, expansão de 124 para **214 tabelas** (com busca ao vivo e download `.CSV`) e inclusão de **70 Estudos de Caso Reais ("Antes x Depois")** em `api/_lib/courses-db.js`. |
 | 14/11/2026 | **Blindagem Jurídica Completa + Política de Privacidade (`/membros`, `/proprietario`, `/termos-de-uso` e `/politica-privacidade`, publicado em produção):** Frase de concordância legal no login, rodapé jurídico global (`#app-legal-footer`) adaptado por perfil (Consultor vs. Proprietário), reescrita de `termos-de-uso.html` em `Plus Jakarta Sans` com OpenGraph próprio e atualização de `politica-privacidade.html` detalhando coleta mínima de dados e pixels de tráfego pago. |

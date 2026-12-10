@@ -5,7 +5,8 @@
     { "source": "/entenda", "destination": "/entenda.html" },
     { "source": "/consultor", "destination": "/consultor.html" },
     { "source": "/an", "destination": "/an.html" },
-    { "source": "/w", "destination": "/w.html" }
+    { "source": "/w", "destination": "/w.html" },
+    { "source": "/w2", "destination": "/w2/index.html" }
   ],
   "headers": [
     {
@@ -42,7 +43,7 @@
         },
         {
           "key": "Cache-Control",
-          "value": "no-store, must-revalidate"
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     },
@@ -51,7 +52,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=604800"
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
         }
       ]
     }
