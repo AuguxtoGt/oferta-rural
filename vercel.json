@@ -3,10 +3,9 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/entenda", "destination": "/entenda.html" },
-    { "source": "/consultor", "destination": "/consultor.html" },
-    { "source": "/an", "destination": "/an.html" },
     { "source": "/w", "destination": "/w.html" },
-    { "source": "/w2", "destination": "/w2/index.html" }
+    { "source": "/w2", "destination": "/w2/index.html" },
+    { "source": "/n1", "destination": "/n1/index.html" }
   ],
   "headers": [
     {

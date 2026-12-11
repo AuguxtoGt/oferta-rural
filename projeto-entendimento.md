@@ -1,7 +1,7 @@
 # Projeto Entendimento: Oferta 13 (Imóvel Rural em Dia)
 
 > Documento central de referência para entender o produto, o funil, a Área de Membros, a blindagem jurídica e a arquitetura técnica do projeto.
-> Atualizado em: 2026-12-10
+> Atualizado em: 2026-12-11
 
 ---
 
@@ -9,7 +9,7 @@
 
 Ecossistema de venda direta e entrega educacional de **regularização documental e cadastral de imóveis rurais (Matrícula, CCIR/INCRA, ITR/Receita Federal, CNIR, ADA/IBAMA e CAR/SICAR)**, operando com **duas ofertas complementares**:
 
-1. **Oferta Principal ("Formação Consultor Rural", rotas `/`, `/v2`, `/2`, `/w`, `/an`, `/consultor`):** focada em capacitar pessoas comuns (sem necessidade de faculdade) para organizar documentação rural e prestar serviços administrativos/declaratórios para produtores rurais. Entrega realizada no portal **`/membros`**.
+1. **Oferta Principal ("Formação Consultor Rural", rotas `/`, `/w`, `/w2`, `/n1`):** focada em capacitar pessoas comuns (sem necessidade de faculdade) para organizar documentação rural e prestar serviços administrativos/declaratórios para produtores rurais. Entrega realizada no portal **`/membros`**.
 2. **Oferta Secundária ("Entenda sem se perder", rotas `/entenda` e `/entenda-sem-se-perder`):** focada diretamente no proprietário rural que deseja entender e regularizar os próprios documentos sem promessa de renda extra. Entrega realizada no portal dedicado **`/proprietario`**.
 
 ### Estrutura de Pastas, Repositório e Domínios
@@ -17,7 +17,7 @@ Ecossistema de venda direta e entrega educacional de **regularização documenta
 - **Pasta isolada de deploy das páginas de vendas:** `/Volumes/External HD/-OFERTAS/---LOW TICKECT/consultor-rural/consultorrural` (sincronizada via `consultorrural/atualizar-deploy.sh`)
 - **Repositório Git:** https://github.com/AuguxtoGt/oferta-rural (branch `main`)
 - **Hospedagem em 2 projetos independentes na Vercel (`vercel.json` com `cleanUrls`):**
-  1. **Domínio exclusivo das páginas de vendas (`gutto/consultorrural`):** https://consultorrural.vercel.app/ (`/`, `/v2`, `/2`, `/w`, `/an`, `/consultor`, `/entenda`, `/upsell`, `/upclientes`), com redirecionamento automático de `/membros` e `/proprietario` para `regularizerural.vercel.app`.
+  1. **Domínio exclusivo das páginas de vendas (`gutto3/consultorrural`):** https://consultorrural.vercel.app/ (`/`, `/w`, `/w2`, `/n1`, `/entenda`, `/upsell`, `/upclientes`), com redirecionamento automático de `/membros` e `/proprietario` para `regularizerural.vercel.app`.
   2. **Domínio da Área de Membros + Webhook + APIs (`gutto/oferta-rural`):** https://regularizerural.vercel.app/ (`/membros`, `/proprietario`, `/termos-de-uso`, `/politica-privacidade`, `/api/auth`, `/api/content`, `/api/webhook`).
 - **Servidor local de desenvolvimento:** `node server-membros.js` rodando em `http://localhost:8090` (`/membros` e `/proprietario`).
 - **Rastreamento:** 100% Wexor.fy (`pix-1794022936290` no dashboard `low-br` com 5 Pixels Meta + CAPI + `utms.js` v3.1) nas 10 páginas ativas do funil.
@@ -56,13 +56,10 @@ Ecossistema de venda direta e entrega educacional de **regularização documenta
 
 | Rota / Página | Arquivo | Oferta e Layout | Mídia Hero | Ticket | Checkout | Rastreamento |
 |---|---|---|---|---|---|---|
-| `/` | `index.html` | Principal Nova (Consultor) | `nova-hero.mp3` (1.2x) | **R$ 27,90** | Novark `jxiib47t` | Wexor.fy (`pix-1794022936290` + `utms.js` v3.1) |
-| `/v2` | `v2/index.html` | Variante Área de Membros + VSL 9:16 | `v2/vsl-rural.mp4` (9,7 MB) | **R$ 37,90** | Novark `kg1a7jgt` | Wexor.fy (`pix-1794022936290` + `utms.js` v3.1 + Clarity) |
-| `/w` | `w.html` | Cópia da Principal Nova (teste Wiven) | `v2/vsl-rural.mp4` | **R$ 37,90** | Wiven `0RSKIQY` | Wexor.fy (`pix-1794022936290` + `utms.js` v3.1) |
-| `/w2` | `w2/index.html` | Variante Teste Plataforma por Dentro (Hero 3 Prints + 2ª Dobra Vídeo 16:9 + 3ª Dobra Depoimentos) | `w2/img/hero-*.webp` + `w2/tour-plataforma.mp4` | **R$ 37,90** | Wiven `0RSKIQY` | Wexor.fy (`pix-1794022936290` + `utms.js` v3.1) |
-| `/an` | `an.html` | Layout Antigo (Dave) | `vdave.mp3` | **R$ 27,90** | Novark `jxiib47t` | Wexor.fy (`pix-1794022936290` + `utms.js` v3.1) |
-| `/consultor` | `consultor.html` | Layout Antigo (Dave) | `vdave.mp3` | **R$ 37,90** | Novark `kg1a7jgt` | Wexor.fy (`pix-1794022936290` + `utms.js` v3.1) |
-| `/2` | `2.html` | Layout Antigo (Dave) | `vdave.mp3` | **R$ 37,90** | Novark `kg1a7jgt` | Wexor.fy (`pix-1794022936290` + `utms.js` v3.1) |
+| `/` | `index.html` | Principal Nova (Consultor) | `nova-hero.mp3` (1.2x) | **R$ 37,90** | Novark `kg1a7jgt` | Wexor.fy (`pix-1794022936290` + `utms.js` v3.1) |
+| `/w` | `w.html` | Variante VSL 9:16 na Hero (Wiven) | `v2/vsl-rural.mp4` | **R$ 37,90** | Wiven `0RSKIQY` | Wexor.fy (`pix-1794022936290` + `utms.js` v3.1) |
+| `/w2` | `w2/index.html` | Variante Plataforma por Dentro (Hero Mockup Composto + 2ª Dobra Vídeo 9:16 Narrado + 3ª Dobra Depoimentos) | `w2/img/hero-mockup-composto.webp` + `w2/tour-plataforma.mp4` | **R$ 37,90** | Wiven `0RSKIQY` | Wexor.fy (`pix-1794022936290` + `utms.js` v3.1) |
+| `/n1` | `n1/index.html` | Cópia da `/w2` com checkout Novark | `w2/img/hero-mockup-composto.webp` + `w2/tour-plataforma.mp4` | **R$ 37,90** | Novark `kg1a7jgt` | Wexor.fy (`pix-1794022936290` + `utms.js` v3.1) |
 | `/entenda` | `entenda.html` / `entenda-sem-se-perder.html` | Dono da Terra (sem promessa de renda) | `audio-pagina-entendasemseperder.mp3` | **R$ 27,90** | Novark `agwfds26` | Wexor.fy (`pix-1794022936290` + `utms.js` v3.1) |
 | `/upsell` / `/upclientes` | `upsell.html` / `upclientes.html` | Upsell 1: Kit Primeiros Clientes | - | **R$ 67,00** | Novark `bet5bxrw` | Wexor.fy (`pix-1794022936290` + `utms.js` v3.1) |
 | Combo Interno | Vitrine `/membros` | Combo dos 3 Order Bumps (`OB1+OB2+OB3`) | - | Oferta interna | Novark `fotl08p9` | Webhook Novark `WEBH - RURAL` |
@@ -181,6 +178,7 @@ Todas as **10 páginas ativas de vendas e upsell** (`index.html`, `v2/index.html
 
 | Data | Mudança |
 |---|---|
+| 11/12/2026 | **Limpeza de Rotas Antigas + Nova `/n1` + Atualização da Principal `/` para R$ 37,90 (Novark `kg1a7jgt`):** Removidas as páginas `/v2` (`v2/index.html`, preservando `v2/vsl-rural.mp4` e `v2/vsl-poster.webp` usados pela `/w`), `/2`, `/an` e `/consultor`. Criada `/n1` (`n1/index.html`) duplicada da `/w2` apontando para o checkout Novark `https://pay.novarkbr.com/kg1a7jgt` (R$ 37,90) com OpenGraph exclusivo, e atualizada a página principal `/` (`index.html`) para o mesmo checkout Novark `kg1a7jgt` e preço R$ 37,90. |
 | 10/12/2026 | **Nova Página de Teste `/w2` (`w2/index.html`, Wiven `0RSKIQY` R$ 37,90):** Duplicação da `/w` com nova 1ª dobra exibindo mockup interativo de 3 prints reais censurados da plataforma (Aba Principal, Ferramentas/6 Planilhas e Certificado de Conclusão com blur de privacidade), 2ª dobra com vídeo tour horizontal 16:9 editado (`w2/tour-plataforma.mp4`, ~33s, pronto para receber narração) e 3ª dobra com o carrossel de depoimentos. Mantidos os 5 Pixels Meta + CAPI Wexor.fy (`pix-1794022936290`), `utms.js` v3.1, tipografia `Plus Jakarta Sans`, OpenGraph exclusivo e Garantia de 7 dias com selo oficial. |
 | 16/11/2026 | **Certificado de Conclusão Blindado + Novos Brasões Vetoriais (`/membros`, `/proprietario` e `/termos-de-uso`, publicado em produção em `https://regularizerural.vercel.app`):** Construído e publicado sistema completo de emissão de Certificado de Conclusão exclusivo para o portal Consultor (`/membros`, oculto em `/proprietario`), amparado no art. 42 da Lei Federal nº 9.394/1996 (LDB) e Decreto nº 5.154/2004. Inclui dupla trava em produção (`100%` das `34` aulas da Trilha Principal + `7 dias` pós-compra), carga horária progressiva (`24h` a `48h`), nome editável (4 a 90 caracteres) + CPF opcional mascarado por LGPD (`***.XXX.XXX-**` em memória via `update_certificate_profile`, com bloqueio de tags `__` em `toggle_lesson`), SVGs A4 Paisagem (`1123x794`) Frente e Verso refinados com **brasão institucional superior em escudo rural simétrico** (aplicado também na navbar e tela de login) e **medalhão central dourado champagne de 28 ondas com ramos de louro simétricos, anéis *guilloché*, escudo esmeralda e faixa 3D**, código determinístico `IRD-2026-XXXXXXXX`, enquadramento jurídico contra riscos `CREA/CFT/OAB/CRC` e `MEC/INCRA/RFB/SICAR`, exportação em PDF A4 de 2 páginas e PNG `2400x1697`, simulação reversível em 1 clique em `localhost`/Admin (`demo_toggle_certificate_ready`) e nova **Cláusula 9** em `termos-de-uso.html` (sincronizada também em `consultorrural.vercel.app`). |
 | 14/11/2026 | **Upgrade Total v7 da Área de Membros (`/membros` e `/proprietario`, publicado em `https://regularizerural.vercel.app`, commit `1ac23d2`):** (1) Nova faixa executiva de indicadores na Home (`#home-kpi-strip`); (2) Central Operacional expandida para **6 Planilhas Interativas** em `/membros` (`Honorários`, `Auditoria 4 Órgãos`, `Meta 12 Meses`, `Conversor de Área/MF`, `Simulador ITR Lei 9.393/96` e `Carteira CRM 50/50`) e **4 Ferramentas** em `/proprietario`, todas com gráficos SVG dinâmicos, memória de cálculo e download `.CSV`; (3) Substituição dos 69 SVGs genéricos por **70 infográficos SVG exclusivos**, expansão de 124 para **214 tabelas** (com busca ao vivo e download `.CSV`) e inclusão de **70 Estudos de Caso Reais ("Antes x Depois")** em `api/_lib/courses-db.js`. |
