@@ -194,6 +194,59 @@ function detectWebhookEvent(body = {}) {
   const rawEvent = rawParts.length ? rawParts.join(' | ') : 'approved';
   const norm = normalizeText(rawEvent);
 
+  // Reembolso recusado, cancelado ou apenas solicitado (sem estorno concluido) NAO deve revogar acesso
+  const nonRevokeRefundTokens = [
+    'refund_rejected',
+    'refund_denied',
+    'refund_canceled',
+    'refund_cancelled',
+    'refund_requested',
+    'refund_pending',
+    'refund_created',
+    'reembolso_recusado',
+    'reembolso_negado',
+    'reembolso_cancelado',
+    'reembolso_solicitado',
+    'reembolso_pendente'
+  ];
+  const refundObj = body.refund || data.refund || null;
+  const refundStatusNorm = refundObj
+    ? normalizeText(
+        [refundObj.status, refundObj.allowStatus, refundObj.producerAllowStatus]
+          .filter(Boolean)
+          .join(' ')
+      )
+    : '';
+  const txObj = body.transaction || data.transaction || null;
+  const txStatusNorm = txObj ? normalizeText(txObj.status) : '';
+
+  const isNonRevokeRefund =
+    nonRevokeRefundTokens.some((t) => norm.includes(t)) ||
+    (refundObj &&
+      !norm.includes('chargeback') &&
+      (refundStatusNorm.includes('denied') ||
+        refundStatusNorm.includes('rejected') ||
+        refundStatusNorm.includes('canceled') ||
+        refundStatusNorm.includes('cancelled') ||
+        refundStatusNorm.includes('pending')));
+
+  if (isNonRevokeRefund) {
+    return {
+      eventType: 'refund_ignored',
+      userStatus: 'ignorado',
+      rawEvent: String(rawEvent).slice(0, 120)
+    };
+  }
+
+  // Tentativa de pagamento falha que nunca foi paga (ex.: Wiven TRANSACTION_CANCELED com status FAILED e payedAt null)
+  if (txObj && txStatusNorm === 'failed' && !txObj.payedAt && !txObj.paidAt) {
+    return {
+      eventType: 'payment_failed_ignored',
+      userStatus: 'ignorado',
+      rawEvent: String(rawEvent).slice(0, 120)
+    };
+  }
+
   const revokeTokens = [
     'refund',
     'refunded',
@@ -607,13 +660,19 @@ module.exports = async function handler(req, res) {
     });
   }
 
-  // Ignora com seguranca pedidos apenas criados / Pix aguardando pagamento (sem liberar acesso antes de pagar)
+  // Ignora com seguranca pedidos pendentes, reembolsos recusados/pendentes ou tentativas falhas
   if (eventInfo.userStatus === 'ignorado') {
+    const tagLog =
+      eventInfo.eventType === 'refund_ignored'
+        ? 'reembolso_ignorado_sem_estorno'
+        : eventInfo.eventType === 'payment_failed_ignored'
+          ? 'pagamento_falho_ignorado'
+          : 'aguardando_pagamento';
     await addWebhookLog({
       gateway,
       evento: eventInfo.eventType,
       email: customer.email,
-      produtos_liberados: ['aguardando_pagamento'],
+      produtos_liberados: [tagLog],
       payload: body,
       ip_origem: ip
     });
@@ -621,7 +680,7 @@ module.exports = async function handler(req, res) {
       ok: true,
       ignored: true,
       event: eventInfo.eventType,
-      message: `Evento ${eventInfo.rawEvent} registrado sem alterar acessos ate confirmacao de pagamento.`
+      message: `Evento ${eventInfo.rawEvent} registrado sem alterar acessos.`
     });
   }
 
