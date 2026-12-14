@@ -244,6 +244,7 @@
     dripConfig: [],
     checkoutUrls: {},
     modules: [],
+    moduleCache: {},
     currentView: 'home',
     currentSimKey: 'vip',
     searchQuery: '',
@@ -720,6 +721,7 @@
   }
 
   async function loadCatalogAndSession() {
+    state.moduleCache = {};
     const res = await apiFetch('/api/content');
     if (res.ok && res.data) {
       if (res.data.dripConfig) state.dripConfig = res.data.dripConfig;
@@ -766,6 +768,7 @@
 
     highlightSimMenu(simKey);
     state.user = res.data.user;
+    state.moduleCache = {};
     state.certPreviewName = '';
     state.certPreviewDoc = '';
     state.certDocEdited = false;
@@ -877,6 +880,7 @@
       localStorage.removeItem('rr_token');
     } catch (_e) {}
     state.user = null;
+    state.moduleCache = {};
     state.certPreviewName = '';
     state.certPreviewDoc = '';
     state.certDocEdited = false;
@@ -1477,37 +1481,48 @@
     const mod = state.modules.find((m) => m.id === modId);
     if (!mod) return;
 
-    const res = await apiFetch(`/api/content?moduleId=${encodeURIComponent(modId)}`);
+    const cachedLessons = state.moduleCache[modId];
+    let fullLessons = null;
 
-    if (!res.ok && res.status === 401) {
-      showLoginScreen();
-      return;
-    }
+    if (Array.isArray(cachedLessons) && cachedLessons.length > 0 && mod.unlocked) {
+      fullLessons = cachedLessons;
+    } else {
+      const res = await apiFetch(`/api/content?moduleId=${encodeURIComponent(modId)}`);
 
-    if (!res.ok && res.status === 403 && res.data) {
-      if (res.data.lockReason === 'DRIP_7_DAYS') {
-        openDripModal(mod);
-      } else {
-        openPurchaseModal(mod);
+      if (!res.ok && res.status === 401) {
+        showLoginScreen();
+        return;
       }
-      return;
-    }
 
-    if (!res.ok) {
-      showToast('Nao foi possivel carregar o modulo. Faca login novamente.');
-      return;
-    }
+      if (!res.ok && res.status === 403 && res.data) {
+        if (res.data.lockReason === 'DRIP_7_DAYS') {
+          openDripModal(mod);
+        } else {
+          openPurchaseModal(mod);
+        }
+        return;
+      }
 
-    const localDb = getLocalCoursesDb();
-    const localMod = (localDb.modules || []).find((m) => m.id === modId) || {};
-    const apiLessons =
-      res.data && res.data.module && Array.isArray(res.data.module.lessons)
-        ? res.data.module.lessons
-        : [];
-    const fullLessons =
-      Array.isArray(localMod.lessons) && localMod.lessons.length > 0
-        ? localMod.lessons
-        : apiLessons;
+      if (!res.ok) {
+        showToast('Nao foi possivel carregar o modulo. Faca login novamente.');
+        return;
+      }
+
+      const localDb = getLocalCoursesDb();
+      const localMod = (localDb.modules || []).find((m) => m.id === modId) || {};
+      const apiLessons =
+        res.data && res.data.module && Array.isArray(res.data.module.lessons)
+          ? res.data.module.lessons
+          : [];
+      fullLessons =
+        Array.isArray(localMod.lessons) && localMod.lessons.length > 0
+          ? localMod.lessons
+          : apiLessons;
+
+      if (Array.isArray(fullLessons) && fullLessons.length > 0) {
+        state.moduleCache[modId] = fullLessons;
+      }
+    }
 
     state.currentModule = {
       ...mod,
